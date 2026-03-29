@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0a0f1e;
+  --bg-panel: #111827;
+  --bg-card: #1a2236;
+  --border: #1f2937;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --accent-blue: #3b82f6;
+  --accent-cyan: #06b6d4;
+  --accent-green: #10b981;
+  --accent-red: #ef4444;
+  --accent-yellow: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #1f2937 transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 2px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+@layer components {
+  .panel {
+    @apply bg-[#111827] border border-[#1f2937] rounded-xl;
+  }
+
+  .panel-header {
+    @apply px-5 py-4 border-b border-[#1f2937] flex items-center justify-between;
+  }
+
+  .panel-title {
+    @apply text-sm font-semibold text-[#f1f5f9] tracking-wide uppercase;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium;
+  }
+
+  .badge-green {
+    @apply badge bg-emerald-900/40 text-emerald-400 border border-emerald-800/50;
+  }
+
+  .badge-yellow {
+    @apply badge bg-yellow-900/40 text-yellow-400 border border-yellow-800/50;
+  }
+
+  .badge-red {
+    @apply badge bg-red-900/40 text-red-400 border border-red-800/50;
+  }
+
+  .badge-blue {
+    @apply badge bg-blue-900/40 text-blue-400 border border-blue-800/50;
+  }
+
+  .metric-value {
+    @apply text-3xl font-bold tracking-tight;
+  }
+
+  .metric-label {
+    @apply text-xs text-[#94a3b8] uppercase tracking-widest font-medium;
+  }
+
+  .pulse-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .btn {
+    @apply px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-150;
+  }
+
+  .btn-primary {
+    @apply btn bg-blue-600 hover:bg-blue-500 text-white;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-[#1f2937] text-[#94a3b8] hover:text-[#f1f5f9] border border-[#1f2937];
+  }
+
+  .btn-active {
+    @apply btn bg-[#1f2937] text-[#f1f5f9] border border-[#3b82f6]/50;
+  }
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #1a2236 !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 8px !important;
+  color: #f1f5f9 !important;
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #1f2937 !important;
+}
+
+.recharts-text {
+  fill: #64748b !important;
+}
+
+.recharts-legend-item-text {
+  color: #94a3b8 !important;
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+.live-indicator {
+  animation: live-pulse 2s ease-in-out infinite;
+}

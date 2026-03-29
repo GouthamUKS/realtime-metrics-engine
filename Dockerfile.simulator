@@ -1,0 +1,18 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir aiohttp==3.9.5
+
+COPY simulator/ ./simulator/
+
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH=/app
+ENV BACKEND_URL=http://backend:8003
+ENV NUM_CLIENTS=120
+ENV BATCH_SIZE=50
+
+CMD ["python", "-m", "simulator.simulator"]
